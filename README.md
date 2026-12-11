@@ -31,7 +31,16 @@ scripts/ensaio-automatico.py   ensaio automático dos serviços (44 testes)
 
 ## Gerar e arrancar o sistema
 
-Num Linux (ou no Ubuntu do WSL) com as dependências do Buildroot e o QEMU instalados:
+Num Linux (ou no Ubuntu do WSL), instalar primeiro as dependências do Buildroot e o QEMU:
+
+```sh
+sudo apt update
+sudo apt install -y build-essential libncurses-dev bc rsync cpio unzip \
+     file wget git python3 perl patch gawk xz-utils \
+     qemu-system-x86 qemu-utils openssh-client smbclient cifs-utils curl
+```
+
+Depois, obter o projeto e o Buildroot, compilar e arrancar:
 
 ```sh
 mkdir -p ~/arcop && cd ~/arcop
