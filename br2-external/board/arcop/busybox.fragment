@@ -1,0 +1,7 @@
+# Fragmento de configuracao do BusyBox - Servidor de ficheiros ARCOP
+# Aplicado pelo Buildroot (BR2_PACKAGE_BUSYBOX_CONFIG_FRAGMENT_FILES)
+
+# "stat" (tamanho e data de cada ficheiro), usado pelo indexar.sh.
+# Nao faz parte da configuracao por omissao do BusyBox no Buildroot.
+CONFIG_STAT=y
+CONFIG_FEATURE_STAT_FORMAT=y

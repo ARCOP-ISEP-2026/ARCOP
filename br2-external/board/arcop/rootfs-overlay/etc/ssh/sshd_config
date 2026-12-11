@@ -1,0 +1,28 @@
+# /etc/ssh/sshd_config - Servidor de ficheiros ARCOP
+Port 22
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_rsa_key
+
+# Autenticacao
+PermitRootLogin no
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+MaxAuthTries 4
+
+# Funcionalidades
+X11Forwarding no
+PrintMotd yes
+
+# SFTP implementado dentro do proprio sshd (nao precisa de sftp-server).
+# "-u 022": o script S50sshd arranca o sshd com umask 077, o que tornaria os
+# ficheiros enviados ilegiveis para a interface web, o Samba publico e o DLNA.
+Subsystem sftp internal-sftp -u 022
+
+# Utilizadores do grupo "sftponly": apenas SFTP, so de leitura,
+# fechados (chroot) na area de dados
+Match Group sftponly
+    ChrootDirectory /srv/dados
+    ForceCommand internal-sftp -R
+    AllowTcpForwarding no
+    X11Forwarding no

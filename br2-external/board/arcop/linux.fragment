@@ -1,0 +1,31 @@
+# Fragmento de configuracao do kernel Linux - Servidor de ficheiros ARCOP
+# Aplicado automaticamente pelo Buildroot (BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES)
+
+# RAID por software (subsistema md)
+CONFIG_MD=y
+CONFIG_BLK_DEV_MD=y
+CONFIG_MD_RAID0=y
+CONFIG_MD_RAID1=y
+CONFIG_MD_RAID10=y
+CONFIG_MD_RAID456=y
+
+# Sistemas de ficheiros
+CONFIG_EXT4_FS=y
+CONFIG_TMPFS=y
+# inotify: usado pelo MiniDLNA para detetar ficheiros novos
+CONFIG_INOTIFY_USER=y
+
+# Dispositivos virtio usados no QEMU (disco e rede)
+CONFIG_VIRTIO_PCI=y
+CONFIG_VIRTIO_BLK=y
+CONFIG_VIRTIO_NET=y
+
+# Configuracao do kernel consultavel em /proc/config.gz (para o relatorio)
+CONFIG_IKCONFIG=y
+CONFIG_IKCONFIG_PROC=y
+
+# Remocao de subsistemas desnecessarios num servidor de ficheiros
+# CONFIG_SOUND is not set
+# CONFIG_WLAN is not set
+# CONFIG_WIRELESS is not set
+# CONFIG_BT is not set

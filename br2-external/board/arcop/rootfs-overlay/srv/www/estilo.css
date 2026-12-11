@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f6f8;
+  color: #1d2733;
+}
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 2rem; background: #12324d; color: #fff;
+}
+header h1 { margin: 0; font-size: 1.3rem; }
+main { max-width: 1100px; margin: 0 auto; padding: 1rem 2rem; }
+section { margin-bottom: 2rem; }
+h2 { border-bottom: 2px solid #12324d; padding-bottom: .3rem; }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.cartao { background: #fff; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.cartao h3 { margin: 0 0 .5rem; font-size: .9rem; color: #5a6b7b; text-transform: uppercase; }
+.cartao p { margin: 0; font-size: 1.3rem; font-weight: 600; }
+.barra { height: 8px; background: #e1e7ed; border-radius: 4px; margin-top: .5rem; overflow: hidden; }
+.barra div { height: 100%; width: 0; background: #2f80c0; transition: width .4s; }
+#servicos { list-style: none; margin: 0; padding: 0; }
+#servicos li::before { content: "\25CF  "; }
+#servicos li.on::before { color: #2e9d5b; }
+#servicos li.off::before { color: #c0392b; }
+pre { background: #1d2733; color: #d6e2ee; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+form { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; }
+input, select, button { font: inherit; padding: .45rem .7rem; border: 1px solid #b8c4cf; border-radius: 6px; }
+input[type=search] { flex: 1; min-width: 200px; }
+button { background: #12324d; color: #fff; border: none; cursor: pointer; }
+button:hover { background: #1d4c74; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: .5rem; text-align: left; border-bottom: 1px solid #e1e7ed; }
+th { background: #eaeff4; }
+td.num { text-align: right; white-space: nowrap; }
+a { color: #1f6aa5; }
+#visualizador { position: fixed; inset: 0; background: rgba(0,0,0,.75); display: flex; align-items: center; justify-content: center; }
+#visualizador[hidden] { display: none; }
+.janela { position: relative; background: #000; padding: 1rem; border-radius: 8px; max-width: 90vw; max-height: 90vh; }
+.janela img, .janela video { max-width: 85vw; max-height: 80vh; display: block; }
+#fechar { position: absolute; top: -.8rem; right: -.8rem; border-radius: 50%; width: 2rem; height: 2rem; padding: 0; }
+footer { text-align: center; color: #7a8896; font-size: .85rem; padding: 1rem; }

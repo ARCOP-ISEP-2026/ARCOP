@@ -1,0 +1,23 @@
+#!/bin/sh
+#
+# S89sambautilizador - garante que o utilizador "aluno" existe na base de
+# dados de utilizadores do Samba (corre antes do S91smb).
+#
+
+UTILIZADOR=aluno
+SENHA=arcop
+
+case "$1" in
+	start)
+		if ! pdbedit -L 2>/dev/null | grep -q "^$UTILIZADOR:"; then
+			printf '%s\n%s\n' "$SENHA" "$SENHA" | \
+				smbpasswd -s -a "$UTILIZADOR" >/dev/null && \
+				echo "Samba: utilizador $UTILIZADOR criado"
+		fi
+		;;
+	stop|restart)
+		;;
+	*)
+		echo "Uso: $0 {start|stop|restart}"; exit 1 ;;
+esac
+exit 0

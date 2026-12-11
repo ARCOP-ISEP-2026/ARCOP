@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servidor de ficheiros ARCOP</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>Servidor de ficheiros ARCOP</h1>
+    <span id="anfitriao">a carregar&hellip;</span>
+  </header>
+
+  <main>
+    <section id="estado">
+      <h2>Estado do sistema</h2>
+      <div class="cartoes">
+        <div class="cartao"><h3>Tempo ligado</h3><p id="uptime">&ndash;</p><small id="carga"></small></div>
+        <div class="cartao"><h3>Mem&oacute;ria RAM</h3><p id="memoria">&ndash;</p><div class="barra"><div id="barra-mem"></div></div></div>
+        <div class="cartao"><h3>Armazenamento</h3><p id="disco">&ndash;</p><div class="barra"><div id="barra-disco"></div></div></div>
+        <div class="cartao"><h3>Servi&ccedil;os</h3><ul id="servicos"></ul></div>
+      </div>
+      <details>
+        <summary>Estado do RAID (/proc/mdstat)</summary>
+        <pre id="mdstat"></pre>
+      </details>
+    </section>
+
+    <section id="ficheiros">
+      <h2>Ficheiros</h2>
+      <div id="resumo" class="cartoes"></div>
+      <form id="form-pesquisa">
+        <input type="search" id="q" placeholder="Pesquisar por nome&hellip;">
+        <select id="cat">
+          <option value="">Todas as categorias</option>
+          <option value="imagem">Imagens</option>
+          <option value="video">V&iacute;deos</option>
+          <option value="audio">&Aacute;udio</option>
+          <option value="documento">Documentos</option>
+          <option value="outro">Outros</option>
+        </select>
+        <button type="submit">Pesquisar</button>
+        <button type="button" id="reindexar">Atualizar &iacute;ndice</button>
+      </form>
+      <table>
+        <thead><tr><th>Ficheiro</th><th>Categoria</th><th>Tamanho</th><th>Data</th><th></th></tr></thead>
+        <tbody id="resultados"></tbody>
+      </table>
+      <p><a href="/ficheiros/">Navegar em todas as pastas &rarr;</a></p>
+    </section>
+
+    <section id="acessos">
+      <h2>Como aceder</h2>
+      <ul>
+        <li><b>Samba:</b> <code>\\arcop-nas\dados</code> (utilizador <code>aluno</code>) ou <code>\\arcop-nas\publico</code></li>
+        <li><b>SFTP:</b> <code>sftp aluno@arcop-nas</code></li>
+        <li><b>Consola SSH:</b> <code>ssh aluno@arcop-nas</code></li>
+        <li><b>DLNA:</b> &ldquo;Servidor ARCOP&rdquo; na porta 8200 (VLC, Smart TV, &hellip;)</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="visualizador" hidden>
+    <div class="janela">
+      <button id="fechar" aria-label="Fechar">&times;</button>
+      <div id="conteudo"></div>
+    </div>
+  </div>
+
+  <footer>Arquitetura de Computadores 2026/2027 &ndash; MEEC &ndash; ISEP</footer>
+  <script src="app.js"></script>
+</body>
+</html>

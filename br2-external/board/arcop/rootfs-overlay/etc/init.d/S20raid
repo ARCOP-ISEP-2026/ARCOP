@@ -1,0 +1,62 @@
+#!/bin/sh
+#
+# S20raid - monta o RAID 1 (/dev/md0) em /srv/dados e prepara as pastas.
+# Corre antes dos servicos (Samba, SSH, HTTP, DLNA) que usam /srv/dados.
+#
+
+DADOS=/srv/dados
+MD=/dev/md0
+PASTAS="musica videos imagens documentos"
+
+start() {
+	mkdir -p "$DADOS"
+
+	# Se /etc/mdadm.conf nao existir (p.ex. imagem regenerada pelo Buildroot),
+	# recria-o a partir dos metadados RAID gravados nos proprios discos
+	if ! grep -qs '^ARRAY' /etc/mdadm.conf; then
+		mdadm --examine --scan > /tmp/mdadm.conf 2>/dev/null
+		grep -q '^ARRAY' /tmp/mdadm.conf && cp /tmp/mdadm.conf /etc/mdadm.conf
+		rm -f /tmp/mdadm.conf
+	fi
+
+	# Monta o(s) agregado(s) descrito(s) em /etc/mdadm.conf
+	grep -qs '^ARRAY' /etc/mdadm.conf && mdadm --assemble --scan
+
+	MONTADO=""
+	for d in "$MD" /dev/md[0-9]* /dev/md/*; do
+		[ -b "$d" ] || continue
+		if mount -t ext4 "$d" "$DADOS" 2>/dev/null; then
+			MONTADO="$d"
+			break
+		fi
+	done
+	if [ -n "$MONTADO" ]; then
+		echo "RAID: $MONTADO montado em $DADOS"
+	else
+		echo "RAID: agregado indisponivel - a usar o disco do sistema"
+	fi
+
+	# A raiz da area de dados pertence ao root (requisito do chroot SFTP);
+	# o utilizador "aluno" escreve nas subpastas.
+	chown root:root "$DADOS"
+	chmod 0755 "$DADOS"
+	for p in $PASTAS; do
+		mkdir -p "$DADOS/$p"
+		chown aluno:aluno "$DADOS/$p"
+		chmod 0755 "$DADOS/$p"
+	done
+}
+
+stop() {
+	sync
+	umount "$DADOS" 2>/dev/null
+	mdadm --stop --scan 2>/dev/null
+}
+
+case "$1" in
+	start)   start ;;
+	stop)    stop ;;
+	restart) stop; start ;;
+	*) echo "Uso: $0 {start|stop|restart}"; exit 1 ;;
+esac
+exit 0

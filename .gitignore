@@ -1,0 +1,5 @@
+# Imagens/discos da maquina virtual e builds
+discos/
+*.img
+*.tar.xz
+output/

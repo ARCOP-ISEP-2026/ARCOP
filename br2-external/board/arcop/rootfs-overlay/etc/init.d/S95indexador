@@ -1,0 +1,36 @@
+#!/bin/sh
+#
+# S95indexador - atualiza periodicamente o indice de ficheiros usado pela
+# interface web (/srv/www/indice).
+#
+
+PIDFILE=/var/run/indexador.pid
+INTERVALO=300   # segundos
+DESTINO=/srv/www/indice
+
+start() {
+	mkdir -p "$DESTINO"
+	# O CGI de reindexacao corre como www-data e precisa de escrever aqui
+	chown www-data:www-data "$DESTINO"
+	(
+		while true; do
+			/usr/bin/indexar.sh >/dev/null 2>&1
+			sleep "$INTERVALO"
+		done
+	) &
+	echo $! > "$PIDFILE"
+	echo "Indexador iniciado (intervalo de ${INTERVALO}s)"
+}
+
+stop() {
+	[ -f "$PIDFILE" ] && kill "$(cat "$PIDFILE")" 2>/dev/null
+	rm -f "$PIDFILE"
+}
+
+case "$1" in
+	start)   start ;;
+	stop)    stop ;;
+	restart) stop; start ;;
+	*) echo "Uso: $0 {start|stop|restart}"; exit 1 ;;
+esac
+exit 0

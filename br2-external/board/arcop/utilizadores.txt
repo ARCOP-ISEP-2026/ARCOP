@@ -1,0 +1,2 @@
+aluno -1 aluno -1 =arcop /home/aluno /bin/sh - Utilizador_do_servidor
+convidado -1 sftponly -1 =convidado /home/convidado /bin/false - Convidado_SFTP_so_leitura

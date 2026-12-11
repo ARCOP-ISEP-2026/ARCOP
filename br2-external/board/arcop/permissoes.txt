@@ -1,0 +1,11 @@
+# <nome>                          <tipo> <modo> <uid> <gid> <maj> <min> <ini> <inc> <cont>
+/etc/init.d/S20raid                 f     755    0     0     -     -     -     -     -
+/etc/init.d/S89sambautilizador      f     755    0     0     -     -     -     -     -
+/etc/init.d/S95indexador            f     755    0     0     -     -     -     -     -
+/usr/bin/indexar.sh                 f     755    0     0     -     -     -     -     -
+/usr/bin/estatisticas.sh            f     755    0     0     -     -     -     -     -
+/srv/www/cgi-bin/estado.sh          f     755    0     0     -     -     -     -     -
+/srv/www/cgi-bin/pesquisa.sh        f     755    0     0     -     -     -     -     -
+/srv/www/cgi-bin/reindexar.sh       f     755    0     0     -     -     -     -     -
+/etc/lighttpd/utilizadores          f     640    0     33    -     -     -     -     -
+/etc/ssh/sshd_config                f     600    0     0     -     -     -     -     -
